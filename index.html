@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>婚恋战略健康度测评 | 门当户对睿哥说</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #1a1a2e;
+            --primary: #16213e;
+            --secondary: #0f3460;
+            --accent: #e94560;
+            --gold: #d4af37;
+            --light-gold: #f4e9c9;
+            --light: #f8f9fa;
+            --gray: #8a8a8a;
+            --light-gray: #e9ecef;
+            --border-radius: 12px;
+            --box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'Segoe UI', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: white;
+            padding: 30px 40px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><path fill="rgba(255,255,255,0.03)" d="M100,0 C155.228,0 200,44.772 200,100 C200,155.228 155.228,200 100,200 C44.772,200 0,155.228 0,100 C0,44.772 44.772,0 100,0 Z M100,180 C155.228,180 200,135.228 200,80 C200,24.772 155.228,-20 100,-20 C44.772,-20 0,24.772 0,80 C0,135.228 44.772,180 100,180 Z"/></svg>');
+            background-size: 300px 300px;
+            opacity: 0.2;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+        
+        h1 span {
+            font-weight: 600;
+            color: var(--gold);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .brand {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .main-card {
+            background: white;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-gray);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 2px;
+            background: var(--gold);
+        }
+        
+        .question-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .question-text i {
+            color: var(--gold);
+        }
+        
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .option {
+            flex: 1 1 180px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 10px;
+            border-radius: 6px;
+            transition: var(--transition);
+            border: 1px solid #e0e0e0;
+            background: white;
+        }
+        
+        .option:hover {
+            border-color: var(--secondary);
+            background: rgba(15,52,96,0.02);
+        }
+        
+        .option input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #ccc;
+            border-radius: 50%;
+            margin-right: 8px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .option input[type="radio"]:checked {
+            border-color: var(--secondary);
+            background-color: var(--secondary);
+            box-shadow: inset 0 0 0 4px white;
+        }
+        
+        .option span {
+            font-size: 0.95rem;
+        }
+        
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            margin: 5px;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(15,52,96,0.3);
+        }
+        
+        .btn-gold {
+            background: var(--gold);
+            color: #2c2c2c;
+        }
+        
+        .btn-gold:hover {
+            background: #c7a52b;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: rgba(22,33,62,0.05);
+        }
+        
+        .btn-share {
+            background: #25D366; /* WhatsApp green */
+            color: white;
+        }
+        
+        .btn-share:hover {
+            background: #128C7E;
+        }
+        
+        .result-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8f9fa, #f0f4f8);
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--gold);
+            display: none;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .score-badge {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .level-tag {
+            background: var(--gold);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #2c2c2c;
+        }
+        
+        .dimension-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .dimension-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #eee;
+        }
+        
+        .dimension-name {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        .dimension-score {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .dimension-max {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .progress-container {
+            margin-top: 10px;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 4px;
+            width: 0%;
+        }
+        
+        .advice-box {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border: 1px solid #eaeaea;
+        }
+        
+        .advice-title {
+            font-size: 1.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .advice-title i {
+            color: var(--gold);
+        }
+        
+        .advice-content {
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .slogan {
+            color: var(--primary);
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 20px 0 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .dimension-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .options {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .option {
+                flex: auto;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .main-card {
+                padding: 20px;
+            }
+            .result-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .copy-success {
+            background: #4CAF50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="brand">门当户对·睿哥说</div>
+            <h1>婚恋战略健康度<span>测评</span></h1>
+            <p class="subtitle">5分钟，系统审视您的婚恋准备度与市场定位</p>
+        </header>
+        
+        <div class="main-card">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i> 测评问卷
+            </div>
+            
+            <form id="assessmentForm">
+                <!-- 维度一：自我价值定位（3题） -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-user-circle"></i> 1. 您对自身在婚恋市场的核心优势有多清晰？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q1" value="3"> <span>A. 非常清晰，我能准确列出3项以上核心优势</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="2"> <span>B. 大致有概念，但难以具体描述</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="1"> <span>C. 不太清楚，感觉和别人差不多</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q1" value="0"> <span>D. 从未思考过这个问题</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-chart-line"></i> 2. 您目前的职业和收入状况，在同龄人中处于什么水平？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q2" value="3"> <span>A. 顶尖（前10%）</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="2"> <span>B. 优秀（前25%）</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="1"> <span>C. 良好（前50%）</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q2" value="0"> <span>D. 普通或以下</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-road"></i> 3. 您对自己未来3-5年的职业/事业发展路径有明确规划吗？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q3" value="3"> <span>A. 有非常清晰的规划，且有具体执行步骤</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="2"> <span>B. 有大方向，但细节尚不明确</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="1"> <span>C. 走一步看一步，随遇而安</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q3" value="0"> <span>D. 没有规划，比较迷茫</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 维度二：择偶期望合理性（3题） -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-bullseye"></i> 4. 您对理想伴侣的要求是否具体、可描述？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q4" value="3"> <span>A. 非常具体，我能清晰列出5项以上硬性和软性条件</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="2"> <span>B. 比较具体，但有些条件比较模糊</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="1"> <span>C. 只有一个大概的感觉，说不太清楚</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q4" value="0"> <span>D. 没有明确要求，看感觉</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-balance-scale"></i> 5. 您认为自己列出的要求中，有多少条是您自己也完全具备的？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q5" value="3"> <span>A. 90%以上</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="2"> <span>B. 70%-90%</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="1"> <span>C. 50%-70%</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q5" value="0"> <span>D. 不足50%</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-search"></i> 6. 您是否考虑过，您的要求可能在成都市场属于稀缺资源？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q6" value="3"> <span>A. 考虑过，我对市场有一定了解</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="2"> <span>B. 隐约觉得可能要求较高，但不确定</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="1"> <span>C. 没考虑过，觉得要求很正常</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q6" value="0"> <span>D. 从不认为自己的要求高</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 维度三：婚恋准备度（3题） -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-heart"></i> 7. 您是否认真复盘过自己过往的情感经历，并总结出可改进的地方？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q7" value="3"> <span>A. 是的，我做过深度复盘，并形成了清晰的认知</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="2"> <span>B. 偶尔想想，但没有系统总结</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="1"> <span>C. 很少回想过去，觉得过去了就算了</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q7" value="0"> <span>D. 没有情感经历或不愿意复盘</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-handshake"></i> 8. 您对婚姻中可能出现的重大分歧（如财务、育儿、原生家庭介入）是否有过思考和准备？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q8" value="3"> <span>A. 深入思考过，并形成了自己的原则</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="2"> <span>B. 想过一些，但没有具体方案</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="1"> <span>C. 认为车到山前必有路，到时候再说</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q8" value="0"> <span>D. 没想过，觉得相爱就能解决一切</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-clock"></i> 9. 如果未来1-2年遇到高度匹配的人，您是否准备好投入足够的时间和精力去经营关系？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q9" value="3"> <span>A. 完全准备好，可以为婚恋调整工作安排</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="2"> <span>B. 愿意投入，但担心工作太忙</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="1"> <span>C. 看情况，随缘</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q9" value="0"> <span>D. 目前事业优先，婚恋只能顺带</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- 维度四：时间与风险认知（3题） -->
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-hourglass-half"></i> 10. 您认为在当前人生阶段，找到一个合适伴侣的紧迫性有多高？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q10" value="3"> <span>A. 非常紧迫，希望1年内解决</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="2"> <span>B. 比较紧迫，希望2年内解决</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="1"> <span>C. 一般，3-5年内都可以</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q10" value="0"> <span>D. 不紧迫，随缘</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-exclamation-triangle"></i> 11. 您是否担心过在婚恋上投入大量时间却遇到不合适的人？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q11" value="3"> <span>A. 非常担心，这是我最在意的成本</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="2"> <span>B. 有些担心，但没办法</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="1"> <span>C. 偶尔担心，但觉得这是必经之路</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q11" value="0"> <span>D. 从不担心，享受过程</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="question-item">
+                    <div class="question-text">
+                        <i class="fas fa-gem"></i> 12. 您对“门当户对”在婚姻中的重要性怎么看？
+                    </div>
+                    <div class="options">
+                        <label class="option">
+                            <input type="radio" name="q12" value="3"> <span>A. 非常重要，这是婚姻稳定的基石</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="2"> <span>B. 比较重要，但不是唯一因素</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="1"> <span>C. 不太重要，感情好就行</span>
+                        </label>
+                        <label class="option">
+                            <input type="radio" name="q12" value="0"> <span>D. 完全不重要</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <button type="button" class="btn btn-gold" id="calculateBtn">
+                        <i class="fas fa-calculator"></i> 查看我的测评结果
+                    </button>
+                </div>
+            </form>
+            
+            <!-- 测评结果区域 -->
+            <div class="result-section" id="resultSection">
+                <div class="result-header">
+                    <div class="score-badge" id="totalScore">0</div>
+                    <div class="level-tag" id="levelTag">待优化型</div>
+                </div>
+                
+                <div class="dimension-grid" id="dimensionScores">
+                    <!-- 维度得分将通过JS动态填充 -->
+                </div>
+                
+                <div class="advice-box" id="adviceBox">
+                    <div class="advice-title">
+                        <i class="fas fa-lightbulb"></i> 测评解读与建议
+                    </div>
+                    <div class="advice-content" id="adviceText">
+                        您的测评结果显示...
+                    </div>
+                </div>
+                
+                <!-- 复制成功提示 -->
+                <div class="copy-success" id="copySuccess">
+                    <i class="fas fa-check-circle"></i> 结果已复制，请粘贴发送给您的顾问
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="resetBtn">
+                        <i class="fas fa-redo-alt"></i> 重新测评
+                    </button>
+                    <button class="btn btn-share" id="shareResultBtn">
+                        <i class="fas fa-share-alt"></i> 分享结果给顾问
+                    </button>
+                    <button class="btn btn-gold" id="nextStepBtn">
+                        <i class="fas fa-arrow-right"></i> 获取专属战略规划
+                    </button>
+                </div>
+                
+                <div class="footer-note">
+                    <div class="slogan">门当户对，少走弯路</div>
+                    <p>本测评结果仅供参考，如需深入战略分析，请联系您的专属顾问。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 维度映射
+        const dimensions = [
+            { name: '自我价值定位', questions: ['q1', 'q2', 'q3'], max: 9 },
+            { name: '择偶期望合理性', questions: ['q4', 'q5', 'q6'], max: 9 },
+            { name: '婚恋准备度', questions: ['q7', 'q8', 'q9'], max: 9 },
+            { name: '时间与风险认知', questions: ['q10', 'q11', 'q12'], max: 9 }
+        ];
+        
+        // 等级划分
+        const levels = [
+            { min: 0, max: 9, name: '探索型', color: '#6c757d', advice: '您目前对婚恋的思考尚处于初级阶段，可能存在较多认知盲区。建议先系统梳理自己的价值观和需求，建立清晰的婚恋框架。我们的《个人婚恋战略定位报告》可以帮助您快速入门。' },
+            { min: 10, max: 19, name: '混沌型', color: '#e94560', advice: '您对婚恋有一定想法，但整体较为模糊，容易陷入低效选择。建议进行深度自我梳理，明确核心需求和优先级。90分钟战略定位访谈能帮您快速厘清方向。' },
+            { min: 20, max: 29, name: '待优化型', color: '#f39c12', advice: '您在多个维度有良好基础，但仍存在优化空间（如要求合理性、时间紧迫度等）。这些盲区可能导致您走弯路。建议进行一次完整的战略定位，制定专属匹配策略。' },
+            { min: 30, max: 36, name: '战略清晰型', color: '#27ae60', advice: '您对自身和市场有清晰认知，准备充分。但可能因要求高而面临选择面窄的问题。建议进入深度匹配服务，由顾问为您定向筛选高度匹配的候选人。' }
+        ];
+        
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const shareBtn = document.getElementById('shareResultBtn');
+        const nextStepBtn = document.getElementById('nextStepBtn');
+        const resultSection = document.getElementById('resultSection');
+        const totalScoreSpan = document.getElementById('totalScore');
+        const levelTag = document.getElementById('levelTag');
+        const dimensionGrid = document.getElementById('dimensionScores');
+        const adviceText = document.getElementById('adviceText');
+        const copySuccess = document.getElementById('copySuccess');
+        
+        // 计算总分和维度分
+        function calculateScores() {
+            let total = 0;
+            const dimensionScores = [];
+            
+            for (let i = 0; i < dimensions.length; i++) {
+                const dim = dimensions[i];
+                let dimTotal = 0;
+                dim.questions.forEach(q => {
+                    const radios = document.getElementsByName(q);
+                    for (let radio of radios) {
+                        if (radio.checked) {
+                            dimTotal += parseInt(radio.value);
+                            break;
+                        }
+                    }
+                });
+                dimensionScores.push(dimTotal);
+                total += dimTotal;
+            }
+            return { total, dimensionScores };
+        }
+        
+        // 检查是否所有问题都已回答
+        function allQuestionsAnswered() {
+            for (let i = 1; i <= 12; i++) {
+                const radios = document.getElementsByName('q' + i);
+                let answered = false;
+                for (let radio of radios) {
+                    if (radio.checked) {
+                        answered = true;
+                        break;
+                    }
+                }
+                if (!answered) return false;
+            }
+            return true;
+        }
+        
+        // 获取等级
+        function getLevel(total) {
+            for (let level of levels) {
+                if (total >= level.min && total <= level.max) {
+                    return level;
+                }
+            }
+            return levels[1]; // 默认返回混沌型
+        }
+        
+        // 渲染结果
+        function renderResult() {
+            if (!allQuestionsAnswered()) {
+                alert('请先完成所有题目再查看结果');
+                return;
+            }
+            
+            const { total, dimensionScores } = calculateScores();
+            const level = getLevel(total);
+            
+            // 显示结果区域
+            resultSection.style.display = 'block';
+            
+            // 更新总分和等级
+            totalScoreSpan.textContent = total;
+            levelTag.textContent = level.name;
+            levelTag.style.backgroundColor = level.color;
+            levelTag.style.color = 'white';
+            
+            // 更新维度得分
+            let dimensionHtml = '';
+            dimensions.forEach((dim, index) => {
+                const score = dimensionScores[index];
+                const percent = (score / dim.max) * 100;
+                dimensionHtml += `
+                    <div class="dimension-card">
+                        <div class="dimension-name">${dim.name}</div>
+                        <div class="dimension-score">${score}<span class="dimension-max">/${dim.max}</span></div>
+                        <div class="progress-container">
+                            <div class="progress-bar" style="width: ${percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            dimensionGrid.innerHTML = dimensionHtml;
+            
+            // 更新建议
+            adviceText.innerHTML = `<p>${level.advice}</p>`;
+            
+            // 滚动到结果区域
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 重置测评
+        function resetAssessment() {
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => radio.checked = false);
+            resultSection.style.display = 'none';
+            copySuccess.style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // 分享结果（复制到剪贴板）
+        function shareResult() {
+            if (!allQuestionsAnswered()) {
+                alert('请先完成测评再分享');
+                return;
+            }
+            
+            const { total, dimensionScores } = calculateScores();
+            const level = getLevel(total);
+            
+            // 获取每个问题的答案文本
+            const answers = [];
+            for (let i = 1; i <= 12; i++) {
+                const radios = document.getElementsByName('q' + i);
+                for (let radio of radios) {
+                    if (radio.checked) {
+                        const label = radio.parentElement.querySelector('span').textContent;
+                        answers.push(`Q${i}: ${label}`);
+                        break;
+                    }
+                }
+            }
+            
+            // 构建分享文本
+            let shareText = `【婚恋战略健康度测评结果】\n`;
+            shareText += `总分：${total}分（${level.name}）\n`;
+            shareText += `各维度得分：\n`;
+            dimensions.forEach((dim, index) => {
+                shareText += `- ${dim.name}：${dimensionScores[index]}/${dim.max}\n`;
+            });
+            shareText += `\n详细答案：\n${answers.join('\n')}\n`;
+            shareText += `\n—— 来自门当户对睿哥说测评`;
+            
+            // 复制到剪贴板
+            navigator.clipboard.writeText(shareText).then(() => {
+                copySuccess.style.display = 'block';
+                setTimeout(() => {
+                    copySuccess.style.display = 'none';
+                }, 3000);
+            }).catch(() => {
+                // 降级方案：弹出提示框让用户手动复制
+                prompt('请复制以下结果发送给顾问：', shareText);
+            });
+        }
+        
+        calculateBtn.addEventListener('click', renderResult);
+        resetBtn.addEventListener('click', resetAssessment);
+        shareBtn.addEventListener('click', shareResult);
+        
+        // 下一步按钮（可自定义引导）
+        nextStepBtn.addEventListener('click', function() {
+            alert('感谢您的测评！专属顾问将根据您的结果为您提供定制化建议。请通过您的专属渠道联系我们。');
+            // 实际项目中可跳转至咨询页面或弹窗
+        });
+        
+        // 键盘回车支持
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                renderResult();
+            }
+        });
+    </script>
+</body>
+</html>
